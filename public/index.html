@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My idea notebook</title><link rel="stylesheet" href="/style.css"></head>
+<body><main>
+  <span class="eyebrow">YOUR FIRST FULL-STACK WEBSITE</span>
+  <h1>Build something that matters to you.</h1>
+  <p class="intro">Start with an idea. Make it real. This notebook has a frontend, an API, and a database. You can use it right away.</p>
+  <section id="notebook"><h2>Your ideas</h2><p>This is a shared idea board. Everyone using this app sees the same ideas.</p><form id="idea-form"><label>What would you like to build?<input name="idea" placeholder="An app for my school club…" required maxlength="200"></label><button>Save idea</button></form><ul id="ideas"></ul></section>
+  <p id="message" role="status" aria-live="polite"></p>
+  <aside><strong>Follow the data</strong><p>Your browser calls the Worker API. The API reads or writes ideas in D1. Your deployed database keeps its data when you close the coding workspace.</p></aside>
+</main><script type="module" src="/app.js"></script></body></html>

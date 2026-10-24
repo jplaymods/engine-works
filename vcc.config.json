@@ -1,0 +1,5 @@
+{
+  "worker": "dist/worker.js",
+  "assets": "dist/client",
+  "migrations": "migrations"
+}
