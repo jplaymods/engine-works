@@ -25,6 +25,7 @@ function stat(label,value) {
 }
 function renderReliability(percent) {
   const gauge=document.querySelector('#reliability-gauge');gauge.hidden=false;
+  gauge.setAttribute('aria-valuenow',percent);
   gauge.classList.remove('warn','bad');
   if(percent<70)gauge.classList.add(percent<45?'bad':'warn');
   document.querySelector('#reliability-value').textContent=percent+'%';

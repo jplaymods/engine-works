@@ -49,7 +49,9 @@ test('visitors can simulate, save, list, and delete shared builds without accoun
     assert.ok(Array.isArray(catalog.slots) && catalog.slots.length >= 5);
     assert.ok(catalog.catalog.drivetrain.some((part) => part.id === 'quattro'));
     assert.ok(catalog.displacements.some((part) => part.litersPerCylinder === 1));
-    assert.ok(catalog.metals.length === 4 && catalog.plastics.length === 4);
+    assert.ok(catalog.metals.length === 6 && catalog.plastics.length === 6);
+    assert.ok(catalog.catalog.head.length === 8);
+    assert.ok(catalog.catalog.pistons.length === 7);
     const dyno = await (await worker.fetch(request('/simulate', 'POST', { spec: spec() }), env)).json();
     assert.equal(typeof dyno.stats.power, 'number');
     assert.ok(dyno.stats.reliability > 0 && dyno.stats.reliability <= 100);
@@ -126,6 +128,7 @@ test('plastic content trades reliability and price exactly as advertised', () =>
 test('the catalog limits hold together: 16 cylinders of 1.0 L still simulates', () => {
   const stats = simulate(spec({
     block: { arrangement: 'v', displacement: 'monster', cylinders: 16 },
+    pistons: 'race', camshaft: 'wild', head: 'cnc-ported',
     induction: { id: 'turbo-sequential', psi: 29 },
     fuel: 'e85',
   })).stats;
@@ -134,4 +137,16 @@ test('the catalog limits hold together: 16 cylinders of 1.0 L still simulates', 
   assert.ok(stats.reliability >= 5 && stats.reliability <= 100);
   assert.equal(CATALOG.drivetrain.every((part) => part.grip > 0), true);
   assert.equal(CATALOG.boltPattern.every((part) => part.torqueRating > 0), true);
+});
+test('every material pair and piston blend simulates cleanly', () => {
+  for (const metal of ['cast-iron', 'cgi', 'aluminum', 'alusil', 'magnesium', 'titanium']) {
+    for (const plastic of ['abs', 'grp', 'nylon', 'phenolic', 'kevlar', 'carbon']) {
+      const stats = simulate(spec({
+        pistons: 'hypereutectic', head: 'dohc-24v',
+        materials: { metal, plastic, plasticShare: 25 },
+      })).stats;
+      assert.ok(stats.reliability >= 5 && stats.reliability <= 100, metal + '/' + plastic);
+      assert.ok(stats.weight > 0 && stats.cost > 0, metal + '/' + plastic);
+    }
+  }
 });

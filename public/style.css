@@ -10,3 +10,4 @@ body{padding-left:38px}
 .share-label{display:block;font-size:12px;color:#536860;margin:-12px 0 0}
 input[type=range]{padding:0;border:none;background:transparent;accent-color:#245c46;height:36px}
 @media(max-width:480px){#reliability-gauge{width:30px}body{padding-left:30px}}
+#reliability-track{background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),#b3bfae calc(25% - 1px),#b3bfae 25%)}

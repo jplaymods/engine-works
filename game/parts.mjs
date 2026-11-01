@@ -62,16 +62,20 @@ export const BOLT_PATTERNS = [
 
 // Metals are the baseline castings; plastics trade strength for weight and price.
 export const METALS = [
-  { id: 'cast-iron', name: 'Cast iron', weightFactor: 1.5, costFactor: 0.7 },
+  { id: 'cast-iron', name: 'Gray cast iron', weightFactor: 1.5, costFactor: 0.7 },
+  { id: 'cgi', name: 'Compacted graphite iron', weightFactor: 1.35, costFactor: 1.0 },
   { id: 'aluminum', name: 'Aluminum alloy', weightFactor: 1.0, costFactor: 1.0 },
+  { id: 'alusil', name: 'Alusil (linerless aluminum-silicon)', weightFactor: 0.95, costFactor: 1.5 },
   { id: 'magnesium', name: 'Magnesium alloy', weightFactor: 0.8, costFactor: 1.8 },
   { id: 'titanium', name: 'Titanium', weightFactor: 0.65, costFactor: 3.2 },
 ];
 
 export const PLASTICS = [
   { id: 'abs', name: 'ABS composite', weightFactor: 0.55, costFactor: 0.5 },
+  { id: 'grp', name: 'Fiberglass (GRP)', weightFactor: 0.52, costFactor: 0.65 },
   { id: 'nylon', name: 'Glass-filled nylon', weightFactor: 0.5, costFactor: 0.75 },
   { id: 'phenolic', name: 'Phenolic composite', weightFactor: 0.45, costFactor: 0.6 },
+  { id: 'kevlar', name: 'Kevlar-reinforced composite', weightFactor: 0.42, costFactor: 1.0 },
   { id: 'carbon', name: 'Carbon-fiber composite', weightFactor: 0.4, costFactor: 1.5 },
 ];
 
@@ -79,6 +83,7 @@ export const PISTONS = [
   { id: 'cast-std', name: 'Cast standard', compression: 9.5, maxRpm: 6500, weight: 0.5, cost: 120, perCylinder: true },
   { id: 'cast-lo', name: 'Cast low compression (budget boost)', compression: 8.0, maxRpm: 6300, weight: 0.45, cost: 160, perCylinder: true },
   { id: 'cast-hi', name: 'Cast high compression', compression: 11.0, maxRpm: 6500, weight: 0.5, cost: 200, perCylinder: true },
+  { id: 'hypereutectic', name: 'Hypereutectic', compression: 10.5, maxRpm: 7000, weight: 0.5, cost: 190, perCylinder: true },
   { id: 'forged-hi', name: 'Forged high compression', compression: 12.5, maxRpm: 8200, weight: 0.55, cost: 420, perCylinder: true },
   { id: 'forged-lo', name: 'Forged low compression (boost spec)', compression: 8.5, maxRpm: 8600, weight: 0.6, cost: 520, perCylinder: true },
   { id: 'race', name: 'Race pistons (13.5:1)', compression: 13.5, maxRpm: 12500, weight: 0.5, cost: 1100, perCylinder: true },
@@ -95,9 +100,12 @@ export const CAMSHAFTS = [
 
 export const HEADS = [
   { id: 'stock-8v', name: 'Stock 8-valve', flow: 0.85, weight: 28, cost: 400 },
+  { id: 'crossflow', name: 'Crossflow OHV', flow: 0.95, weight: 30, cost: 550 },
   { id: 'stock-16v', name: 'Stock 16-valve', flow: 1.0, weight: 34, cost: 700 },
   { id: 'dohc-16v', name: 'DOHC 16-valve', flow: 1.1, weight: 36, cost: 1000 },
+  { id: 'dohc-24v', name: 'DOHC 24-valve', flow: 1.15, weight: 42, cost: 1600 },
   { id: 'ported', name: 'Ported and polished', flow: 1.18, weight: 34, cost: 1400 },
+  { id: 'cnc-ported', name: 'CNC-ported 5-axis', flow: 1.28, weight: 36, cost: 2200 },
   { id: 'race-dohc', name: 'Race DOHC big valves', flow: 1.4, weight: 40, cost: 2600 },
 ];
 
