@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Engine Works</title><style>
+:root{font-family:system-ui,sans-serif;color:#172c28;background:#f5f7f1;font-size:16px}*{box-sizing:border-box}body{margin:0}main{width:min(700px,100%);padding:64px 24px;margin:auto}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.15em;color:#467361}h1{font-size:clamp(32px,6vw,48px);line-height:1.1;letter-spacing:-.04em;max-width:560px}p{line-height:1.65;color:#536860}.intro{font-size:18px}section{background:white;border:1px solid #dbe3d8;border-radius:18px;padding:28px;margin:32px 0;box-shadow:0 8px 24px #193c2710}h2{margin:0;font-size:22px}label{display:block;font-size:13px;font-weight:650;margin:18px 0}input{display:block;margin-top:8px;width:100%;border:1px solid #c5d1c3;padding:13px;border-radius:8px;font:inherit}button{background:#245c46;color:white;padding:11px 18px;border:1px solid #245c46;border-radius:8px;cursor:pointer;font:inherit;font-size:13px;font-weight:650}.secondary{background:transparent;color:#245c46;border-color:#c5d1c3}.actions,.row{display:flex;gap:10px;align-items:center}.row{justify-content:space-between}ul{padding:0;margin-bottom:0}li{list-style:none;padding:15px 0;border-top:1px solid #e9eee6;display:flex;align-items:center;justify-content:space-between;gap:12px}aside{border-left:3px solid #a7bc7c;padding-left:18px;font-size:13px}#message{color:#a33225}select{display:block;margin-top:8px;width:100%;border:1px solid #c5d1c3;padding:13px;border-radius:8px;font:inherit;background:white}#stat-list li{padding:9px 0}#stat-list span{color:#536860;font-size:14px}#stat-list strong{font-variant-numeric:tabular-nums}#warnings li{color:#8a5a1c;background:#fdf6e7;border:1px solid #ecdcb6;border-radius:8px;padding:10px 14px;margin:8px 0;display:block}[hidden]{display:none!important}@media(max-width:480px){main{padding-top:32px}section{padding:20px}}
+body{padding-left:38px}
+#reliability-gauge{position:fixed;left:0;top:0;bottom:0;width:38px;background:#eef2ea;border-right:1px solid #dbe3d8;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 0;z-index:20}
+#reliability-value{font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
+#reliability-track{flex:1;width:14px;background:#d8e0d3;border-radius:7px;overflow:hidden;display:flex;align-items:flex-end}
+#reliability-fill{width:100%;height:0%;background:#2f855a;border-radius:7px;transition:height .25s ease,background .25s ease}
+#reliability-gauge.warn #reliability-fill{background:#c08a1e}
+#reliability-gauge.bad #reliability-fill{background:#a33225}
+.gauge-label{writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#467361}
+.share-label{display:block;font-size:12px;color:#536860;margin:-12px 0 0}
+input[type=range]{padding:0;border:none;background:transparent;accent-color:#245c46;height:36px}
+@media(max-width:480px){#reliability-gauge{width:30px}body{padding-left:30px}}
+
+</style></head>
+<body><div id="reliability-gauge" hidden title="Engine reliability">
+  <span id="reliability-value">–</span>
+  <div id="reliability-track"><div id="reliability-fill"></div></div>
+  <span class="gauge-label">Reliability</span>
+</div><main>
+  <span class="eyebrow">BUILD A CAR</span>
+  <h1>Engine Works</h1>
+  <p class="intro">Pick parts for every slot and watch the dyno numbers update. This is the standalone edition: it runs from a single file with no internet and no server, and saved builds are stored in this browser.</p>
+  <section id="builder"><h2>Your build</h2><form id="part-form"></form>
+    <div id="stats" hidden><h2>Dyno sheet</h2><ul id="stat-list"></ul><ul id="warnings"></ul></div>
+  </section>
+  <section id="save"><h2>Save your build</h2><p>Name it and it joins this browser's local leaderboard, ranked by power-to-weight times reliability.</p><form id="save-form"><label>Build name<input name="name" placeholder="Street monster" required maxlength="60"></label><button>Save build</button></form></section>
+  <section id="leaderboard"><h2>Saved builds</h2><ul id="builds"></ul></section>
+  <p id="message" role="status" aria-live="polite"></p>
+  <aside><strong>Standalone edition</strong><p>This file bundles the whole game: the parts catalog, the simulation rules, and the interface. Double-click it any time; nothing is sent anywhere. The hosted Engine Works app adds a shared leaderboard for everyone.</p></aside>
+</main><script>
+var EngineWorks=(()=>{var $=Object.defineProperty;var he=Object.getOwnPropertyDescriptor;var pe=Object.getOwnPropertyNames;var ge=Object.prototype.hasOwnProperty;var ue=(t,i)=>{for(var e in i)$(t,e,{get:i[e],enumerable:!0})},fe=(t,i,e,r)=>{if(i&&typeof i=="object"||typeof i=="function")for(let s of pe(i))!ge.call(t,s)&&s!==e&&$(t,s,{get:()=>i[s],enumerable:!(r=he(i,s))||r.enumerable});return t};var we=t=>fe($({},"__esModule",{value:!0}),t);var Te={};ue(Te,{ARRANGEMENTS:()=>x,BLOCK_LIMITS:()=>u,CATALOG:()=>C,DISPLACEMENTS:()=>S,MATERIAL_LIMITS:()=>y,METALS:()=>k,PLASTICS:()=>M,RULES:()=>z,SLOTS:()=>P,TRANSMISSION_LIMITS:()=>f,score:()=>X,simulate:()=>ve,validateSpec:()=>Q});var P=[{key:"block",label:"Engine block",hint:"Arrangement, displacement, and cylinder count."},{key:"pistons",label:"Pistons",hint:"Compression ratio and rev ceiling."},{key:"camshaft",label:"Camshaft",hint:"Valve timing: where in the rev range power lives."},{key:"head",label:"Cylinder head",hint:"How much air the engine can breathe."},{key:"induction",label:"Induction",hint:"Naturally aspirated, turbo, or supercharger; boost pressure is adjustable."},{key:"exhaust",label:"Exhaust",hint:"Getting air out: flow against back pressure."},{key:"fuel",label:"Fuel",hint:"Octane fights knock; E85 runs cool but drinks more."},{key:"drivetrain",label:"Drivetrain",hint:"Which wheels get the power. More driven wheels grip harder but add weight and drink fuel."},{key:"transmission",label:"Transmission",hint:"Final drive ratio: low numbers cruise calm and reach higher speed, high numbers launch hard and burn more fuel."},{key:"boltPattern",label:"Bolt pattern",hint:"Wheel stud pattern: bigger patterns handle more torque but weigh more."},{key:"materials",label:"Materials",hint:"Metal vs plastic castings for the block and head: every 1% plastic costs 0.15% reliability and saves 0.20% price."}],x=[{id:"inline",name:"Inline",weightPerCylinder:22,costPerCylinder:230,strength:.95,cooling:1,redline:1.1},{id:"flat",name:"Flat (boxer)",weightPerCylinder:28,costPerCylinder:330,strength:1,cooling:1.1,redline:1.05},{id:"v",name:"V",weightPerCylinder:24,costPerCylinder:300,strength:1.15,cooling:.9,redline:.95},{id:"w",name:"W (quad bank)",weightPerCylinder:26,costPerCylinder:380,strength:1.2,cooling:.85,redline:.9}],S=[{id:"tiny",name:"Tiny bore (0.3 L/cyl)",litersPerCylinder:.3},{id:"small",name:"Small bore (0.4 L/cyl)",litersPerCylinder:.4},{id:"standard",name:"Standard bore (0.55 L/cyl)",litersPerCylinder:.55},{id:"big",name:"Big bore (0.7 L/cyl)",litersPerCylinder:.7},{id:"stroker",name:"Stroker (0.85 L/cyl)",litersPerCylinder:.85},{id:"monster",name:"Monster bore (1.0 L/cyl)",litersPerCylinder:1}],u={min:3,max:16},f={minFinalDrive:2.2,maxFinalDrive:5.6,defaultFinalDrive:3.9},y={plasticShareMax:50},be=[{id:"fwd",name:"FWD (front-wheel drive)",weight:35,grip:.92,economy:1},{id:"rwd",name:"RWD (rear-wheel drive)",weight:45,grip:1,economy:1},{id:"awd-front",name:"AWD, front bias 60/40",weight:90,grip:1.04,economy:1.05},{id:"awd-5050",name:"AWD, balanced 50/50",weight:90,grip:1.06,economy:1.05},{id:"awd-rear",name:"AWD, rear bias 40/60",weight:90,grip:1.05,economy:1.05},{id:"quattro",name:"Quattro (permanent, rear-biased AWD)",weight:95,grip:1.08,economy:1.06},{id:"symmetrical",name:"Symmetrical AWD (low, light 50/50)",weight:88,grip:1.08,economy:1.05},{id:"4wd",name:"4WD, part-time (off-road)",weight:120,grip:1.02,economy:1.1}],ye=[{id:"4x100",name:"4x100",weight:6,cost:350,grip:.98,torqueRating:350},{id:"4x108",name:"4x108",weight:7,cost:380,grip:.99,torqueRating:420},{id:"5x100",name:"5x100",weight:9,cost:450,grip:1,torqueRating:600},{id:"5x114.3",name:"5x114.3",weight:10,cost:500,grip:1.01,torqueRating:750},{id:"5x120",name:"5x120",weight:11,cost:560,grip:1.02,torqueRating:900},{id:"6x139.7",name:"6x139.7",weight:14,cost:700,grip:1.03,torqueRating:1400}],k=[{id:"cast-iron",name:"Cast iron",weightFactor:1.5,costFactor:.7},{id:"aluminum",name:"Aluminum alloy",weightFactor:1,costFactor:1},{id:"magnesium",name:"Magnesium alloy",weightFactor:.8,costFactor:1.8},{id:"titanium",name:"Titanium",weightFactor:.65,costFactor:3.2}],M=[{id:"abs",name:"ABS composite",weightFactor:.55,costFactor:.5},{id:"nylon",name:"Glass-filled nylon",weightFactor:.5,costFactor:.75},{id:"phenolic",name:"Phenolic composite",weightFactor:.45,costFactor:.6},{id:"carbon",name:"Carbon-fiber composite",weightFactor:.4,costFactor:1.5}],Pe=[{id:"cast-std",name:"Cast standard",compression:9.5,maxRpm:6500,weight:.5,cost:120,perCylinder:!0},{id:"cast-hi",name:"Cast high compression",compression:11,maxRpm:6500,weight:.5,cost:200,perCylinder:!0},{id:"forged-hi",name:"Forged high compression",compression:12.5,maxRpm:8200,weight:.55,cost:420,perCylinder:!0},{id:"forged-lo",name:"Forged low compression (boost spec)",compression:8.5,maxRpm:8600,weight:.6,cost:520,perCylinder:!0},{id:"race",name:"Race pistons (13.5:1)",compression:13.5,maxRpm:12500,weight:.5,cost:1100,perCylinder:!0}],xe=[{id:"stock",name:"Stock cam",flow:1,peak:.78,drivability:1,weight:6,cost:150},{id:"street",name:"Street performance cam",flow:1.08,peak:.86,drivability:.97,weight:6,cost:320},{id:"hot",name:"Hot street cam",flow:1.15,peak:.95,drivability:.85,weight:6,cost:480},{id:"race",name:"Race cam",flow:1.25,peak:1,drivability:.6,weight:6,cost:800},{id:"wild",name:"Wild race cam",flow:1.32,peak:1,drivability:.45,weight:7,cost:1200}],Se=[{id:"stock-8v",name:"Stock 8-valve",flow:.85,weight:28,cost:400},{id:"stock-16v",name:"Stock 16-valve",flow:1,weight:34,cost:700},{id:"ported",name:"Ported and polished",flow:1.18,weight:34,cost:1400},{id:"race-dohc",name:"Race DOHC big valves",flow:1.4,weight:40,cost:2600}],ke=[{id:"na",name:"Naturally aspirated",flow:1,efficiency:0,weight:14,cost:250},{id:"turbo-small",name:"Small turbo",boostPsi:12,boostPsiMax:15,flow:1.02,efficiency:.72,weight:22,cost:1600},{id:"turbo-twin-scroll",name:"Twin-scroll turbo",boostPsi:16,boostPsiMax:20,flow:1.05,efficiency:.8,weight:26,cost:2300},{id:"turbo-big",name:"Big turbo",boostPsi:20,boostPsiMax:26,flow:1,efficiency:.78,weight:30,cost:2900},{id:"turbo-sequential",name:"Sequential twin turbos",boostPsi:23,boostPsiMax:29,flow:1.08,efficiency:.82,weight:38,cost:3800},{id:"supercharger-roots",name:"Roots blower",boostPsi:9,boostPsiMax:12,flow:1.04,efficiency:.75,weight:28,cost:1400},{id:"supercharger",name:"Supercharger",boostPsi:13,boostPsiMax:17,flow:1,efficiency:.85,weight:26,cost:2200},{id:"supercharger-twin-screw",name:"Twin-screw supercharger",boostPsi:17,boostPsiMax:22,flow:1.02,efficiency:.9,weight:30,cost:3100},{id:"supercharger-centrifugal",name:"Centrifugal supercharger",boostPsi:15,boostPsiMax:19,flow:1,efficiency:.82,weight:24,cost:2400}],Me=[{id:"stock",name:"Stock muffler",flow:.92,weight:20,cost:180},{id:"sport",name:"Sport cat-back",flow:1.02,weight:18,cost:450},{id:"race",name:"Race headers, straight pipe",flow:1.12,weight:14,cost:900},{id:"open",name:"Open headers",flow:1.2,weight:12,cost:700}],Ce=[{id:"regular",name:"Pump regular (87)",octane:87,consumption:1,cooling:1,weight:0,cost:0},{id:"premium",name:"Pump premium (93)",octane:93,consumption:1,cooling:1,weight:0,cost:0},{id:"race",name:"Race fuel (100)",octane:100,consumption:1,cooling:1.05,weight:0,cost:0},{id:"e85",name:"E85",octane:105,consumption:1.32,cooling:1.25,weight:0,cost:0},{id:"methanol",name:"Methanol (M1)",octane:110,consumption:1.9,cooling:1.45,weight:0,cost:0}],C={pistons:Pe,camshaft:xe,head:Se,induction:ke,exhaust:Me,fuel:Ce,drivetrain:be,boltPattern:ye};var U=14.5,z={torquePerLiter:88,referenceCompression:10,powerPerCompressionPoint:.03,boostTorquePerBar:.55,boostCompressionFactor:.15,octaneBase:72,octanePerCompression:1.5,knockPenaltyPerOctane:.03,maxKnockPenalty:.35,maxAirflow:1.6,heatPerBar:10,camDrivabilityPenalty:40,economyBase:4.5,economyPerLiter:3.4,economyBoostPerBar:.5,thirstyThreshold:25,minRpm:2500,maxRpmCeiling:13500,kwToHp:1.341,referenceFinalDrive:3.5,gearingScorePerStep:.05,gearingEconomyPerRatio:.012,longGearing:2.6,shortGearing:5.2,launchIndex:11.5,topSpeedIndex:16,plasticReliabilityPerPercent:.15,plasticDiscountPerPercent:.002,vehicleBaseWeight:800},a=(t,i=0)=>Number(t.toFixed(i)),V=(t,i,e)=>Math.min(e,Math.max(i,t));function Q(t){let i=[];if(!t||typeof t!="object"||Array.isArray(t))return["Build must be an object with one part per slot."];for(let{key:e,label:r}of P){if(e==="block"){let o=t.block;if(!o||typeof o!="object"||Array.isArray(o)){i.push("Pick an engine block.");continue}x.some(n=>n.id===o.arrangement)||i.push("Pick an engine arrangement."),S.some(n=>n.id===o.displacement)||i.push("Pick an engine displacement."),(!Number.isInteger(o.cylinders)||o.cylinders<u.min||o.cylinders>u.max)&&i.push(`Cylinder count must be a whole number from ${u.min} to ${u.max}.`);continue}if(e==="transmission"){let o=t.transmission;if(!o||typeof o!="object"){i.push("Set the transmission gearing.");continue}let n=Number(o.finalDrive);(!Number.isFinite(n)||n<f.minFinalDrive||n>f.maxFinalDrive)&&i.push(`Final drive must be ${f.minFinalDrive} to ${f.maxFinalDrive}.`);continue}if(e==="materials"){let o=t.materials;if(!o||typeof o!="object"){i.push("Pick engine materials.");continue}k.some(l=>l.id===o.metal)||i.push("Pick a metal for the castings."),M.some(l=>l.id===o.plastic)||i.push("Pick a plastic composite.");let n=Number(o.plasticShare);(!Number.isFinite(n)||n<0||n>y.plasticShareMax||!Number.isInteger(n))&&i.push(`Plastic share must be a whole number from 0 to ${y.plasticShareMax}%.`);continue}let s=e==="induction"?t.induction?.id:t[e],h=C[e]?.find(o=>o.id===s);if(!h){i.push(`Pick a ${r.toLowerCase()} part.`);continue}if(e==="induction"&&h.boostPsiMax){let o=Number(t.induction?.psi);(!Number.isFinite(o)||o<0||o>h.boostPsiMax)&&i.push(`${h.name} boost must be 0 to ${h.boostPsiMax} psi.`)}}for(let e of Object.keys(t))P.some(r=>r.key===e)||i.push(`Unknown slot "${e}".`);return i}function ve(t){let i=Q(t);if(i.length)throw new Error(i[0]);let e=z,r=c=>C[c].find(de=>de.id===(c==="induction"?t.induction.id:t[c])),s=x.find(c=>c.id===t.block.arrangement),h=S.find(c=>c.id===t.block.displacement),o=t.block.cylinders,n=r("pistons"),l=r("camshaft"),R=r("head"),w=r("induction"),I=r("exhaust"),v=r("fuel"),T=r("drivetrain"),p=r("boltPattern"),A=k.find(c=>c.id===t.materials.metal),W=M.find(c=>c.id===t.materials.plastic),m=V(Number(t.materials.plasticShare),0,y.plasticShareMax),g=Number(t.transmission.finalDrive),L=a(o*h.litersPerCylinder,2),D=Math.min(e.maxRpmCeiling,Math.max(e.minRpm,Math.round(n.maxRpm*s.redline))),G=Math.min(D,Math.max(e.minRpm,Math.round(D*l.peak))),_=Math.min(e.maxAirflow,R.flow*l.flow*w.flow*I.flow),b=w.boostPsiMax?Math.min(t.induction.psi,w.boostPsiMax)/U:0,J=1+(n.compression-e.referenceCompression)*e.powerPerCompressionPoint,Y=1+b*e.boostTorquePerBar*w.efficiency,H=n.compression*(1+b*e.boostCompressionFactor),N=a(e.octaneBase+H*e.octanePerCompression,1),E=Math.max(0,N-v.octane),Z=1-Math.min(e.maxKnockPenalty,E*e.knockPenaltyPerOctane),F=L*e.torquePerLiter*_*J*Y*Z,B=F*G/9549*e.kwToHp,j=m/100,ee=A.weightFactor+(W.weightFactor-A.weightFactor)*j,te=A.costFactor+(W.costFactor-A.costFactor)*j,ie=s.weightPerCylinder*o+R.weight,oe=s.costPerCylinder*o+R.cost,K=a(ie*ee+n.weight*o+w.weight+I.weight+T.weight+p.weight,1),ne=Math.round((oe*te+n.cost*o+w.cost+I.cost+p.cost)*(1-e.plasticDiscountPerPercent*m)),re=1+(g-e.referenceFinalDrive)*e.gearingScorePerStep,ae=a(T.grip*p.grip*re,3),O=a((e.economyBase+L*e.economyPerLiter)*(1+b*e.economyBoostPerBar)*v.consumption*T.economy*(1+(g-e.referenceFinalDrive)*e.gearingEconomyPerRatio),1),se=b*e.heatPerBar/(s.cooling*v.cooling),ce=Math.max(5,Math.round(100-E*2.5-se-(1-l.drivability)*e.camDrivabilityPenalty-m*e.plasticReliabilityPerPercent)),le=a(V((K+e.vehicleBaseWeight)/1e3*e.launchIndex/(B/100)/Math.pow(g/e.referenceFinalDrive,.6),1.5,30)),me=Math.round(e.topSpeedIndex*Math.sqrt(Math.max(B,1))/Math.pow(g/e.referenceFinalDrive,.35)),d=[];E>0&&d.push(`Knock risk: this build needs about ${N} octane but runs ${v.octane}. Power and reliability suffer.`),l.drivability<.9&&d.push("Aggressive cam: rough idle and weak low-end. Great up top, grumpy below."),O>e.thirstyThreshold&&d.push(`Thirsty build: about ${O} L/100km.`),m>0&&d.push(`Plastic parts (${m}%): reliability \u2212${a(m*e.plasticReliabilityPerPercent,1)}%, price \u2212${a(m*e.plasticDiscountPerPercent*100,1)}%.`),g<=e.longGearing&&d.push("Long gearing: calm and efficient at speed, but launches feel sleepy."),g>=e.shortGearing&&d.push("Short gearing: hard launches, buzzy revs, extra fuel at speed."),F>p.torqueRating&&d.push(`Wheel risk: ${p.name} hubs are rated for about ${p.torqueRating} Nm and this engine makes ${a(F,0)} Nm.`);let q={displacement:L,power:a(B,1),torque:a(F,1),peakRpm:G,maxRpm:D,compression:n.compression,effectiveCompression:a(H,2),requiredOctane:N,airflow:a(_,2),boost:b,boostPsi:a(b*U,1),weight:K,cost:ne,economy:O,reliability:ce,grip:ae,drivetrain:T.name,boltPattern:p.name,finalDrive:g,zeroToHundred:le,topSpeed:me,plasticShare:m};return q.score=X(q),{stats:q,warnings:d}}function X(t){let i=t.power/t.weight*1e3;return Math.max(0,Math.round(i*t.reliability/100*t.grip))}return we(Te);})();
+
+(function () {
+  var engine = window.EngineWorks;
+  var message = document.querySelector('#message');
+  var slots = engine.SLOTS;
+  var catalog = engine.CATALOG;
+  var storeKey = 'engine-works-builds';
+  var simulateTimer = null;
+
+  function value(id) { return document.querySelector('#' + id).value; }
+  function numberValue(id) { return Number(value(id)); }
+  function debounce(fn, ms) {
+    return function () {
+      if (simulateTimer) clearTimeout(simulateTimer);
+      simulateTimer = setTimeout(fn, ms);
+    };
+  }
+  var retune = debounce(simulate, 120);
+
+  function spec() {
+    var result = {};
+    for (var i = 0; i < slots.length; i++) {
+      var slot = slots[i];
+      if (slot.key === 'block') {
+        result[slot.key] = { arrangement: value('block-arrangement'), displacement: value('block-displacement'), cylinders: numberValue('block-cylinders') };
+      } else if (slot.key === 'induction') {
+        result[slot.key] = { id: value('part-induction'), psi: numberValue('part-induction-psi') };
+      } else if (slot.key === 'transmission') {
+        result[slot.key] = { finalDrive: numberValue('part-final-drive') };
+      } else if (slot.key === 'materials') {
+        result[slot.key] = { metal: value('part-metal'), plastic: value('part-plastic'), plasticShare: numberValue('part-plastic-share') };
+      } else {
+        result[slot.key] = value('part-' + slot.key);
+      }
+    }
+    return result;
+  }
+  function stat(label, value) {
+    var item = document.createElement('li');
+    var name = document.createElement('span');
+    name.textContent = label;
+    var out = document.createElement('strong');
+    out.textContent = value;
+    item.append(name, out);
+    return item;
+  }
+  function renderReliability(percent) {
+    var gauge = document.querySelector('#reliability-gauge');
+    gauge.hidden = false;
+    gauge.classList.remove('warn', 'bad');
+    if (percent < 70) gauge.classList.add(percent < 45 ? 'bad' : 'warn');
+    document.querySelector('#reliability-value').textContent = percent + '%';
+    document.querySelector('#reliability-fill').style.height = Math.max(0, Math.min(100, percent)) + '%';
+  }
+  function renderStats(result) {
+    var stats = result.stats;
+    var box = document.querySelector('#stats');
+    box.hidden = false;
+    var list = document.querySelector('#stat-list');
+    list.replaceChildren();
+    list.append(
+      stat('Power', stats.power + ' hp @ ' + stats.peakRpm + ' rpm'),
+      stat('Torque', stats.torque + ' Nm'),
+      stat('Rev ceiling', stats.maxRpm + ' rpm'),
+      stat('Displacement', stats.displacement + ' L'),
+      stat('Effective compression', stats.effectiveCompression + ':1'),
+      stat('Airflow', stats.airflow + (stats.boost ? ' (' + stats.boost + ' bar / ' + stats.boostPsi + ' psi boost)' : ' (naturally aspirated)')),
+      stat('Fuel needs', stats.requiredOctane + ' octane'),
+      stat('Drivetrain', stats.drivetrain),
+      stat('0\u2013100 km/h', stats.zeroToHundred + ' s (est.)'),
+      stat('Top speed', stats.topSpeed + ' km/h (est.)'),
+      stat('Weight', stats.weight + ' kg'),
+      stat('Cost', '$' + stats.cost.toLocaleString()),
+      stat('Economy', stats.economy + ' L/100km'),
+      stat('Reliability', stats.reliability + '%'),
+      stat('Score', stats.score)
+    );
+    var warnings = document.querySelector('#warnings');
+    warnings.replaceChildren();
+    for (var i = 0; i < result.warnings.length; i++) {
+      var item = document.createElement('li');
+      item.className = 'warning';
+      item.textContent = result.warnings[i];
+      warnings.append(item);
+    }
+    renderReliability(stats.reliability);
+  }
+  function simulate() {
+    message.textContent = '';
+    try { renderStats(engine.simulate(spec())); }
+    catch (error) { message.textContent = error.message; }
+  }
+  function readBuilds() {
+    try { return JSON.parse(localStorage.getItem(storeKey) || '[]'); }
+    catch (error) { return []; }
+  }
+  function writeBuilds(builds) {
+    try { localStorage.setItem(storeKey, JSON.stringify(builds)); }
+    catch (error) { message.textContent = 'Saving failed: this browser blocked local storage.'; }
+  }
+  function loadBuilds() {
+    var list = document.querySelector('#builds');
+    list.replaceChildren();
+    var builds = readBuilds().sort(function (a, b) { return b.score - a.score; });
+    for (var i = 0; i < builds.length; i++) {
+      var build = builds[i];
+      var item = document.createElement('li');
+      var text = document.createElement('span');
+      text.textContent = build.name + ' \u2014 ' + build.power + ' hp, ' + build.torque + ' Nm, ' + build.weight + ' kg, reliability ' + build.reliability + '%, score ' + build.score;
+      var remove = document.createElement('button');
+      remove.textContent = 'Delete';
+      remove.className = 'secondary';
+      remove.onclick = (function (id) {
+        return function () {
+          writeBuilds(readBuilds().filter(function (row) { return row.id !== id; }));
+          loadBuilds();
+        };
+      })(build.id);
+      item.append(text, remove);
+      list.append(item);
+    }
+    if (!list.children.length) {
+      var empty = document.createElement('li');
+      empty.textContent = 'No saved builds yet. Build one above.';
+      list.append(empty);
+    }
+  }
+  function option(part) {
+    var option = document.createElement('option');
+    option.value = part.id;
+    option.textContent = part.name;
+    return option;
+  }
+  function selectControl(id, parts, hint, defaultValue) {
+    var select = document.createElement('select');
+    select.id = id;
+    for (var i = 0; i < parts.length; i++) {
+      var part = option(parts[i]);
+      part.title = hint;
+      select.append(part);
+    }
+    if (defaultValue) select.value = defaultValue;
+    select.onchange = simulate;
+    return select;
+  }
+  function numberControl(id, min, max, step, value) {
+    var input = document.createElement('input');
+    input.type = 'number';
+    input.id = id;
+    input.min = min;
+    input.max = max;
+    input.step = step;
+    input.value = value;
+    input.oninput = retune;
+    return input;
+  }
+  function sliderControl(id, min, max, value) {
+    var input = document.createElement('input');
+    input.type = 'range';
+    input.className = 'slider';
+    input.id = id;
+    input.min = min;
+    input.max = max;
+    input.step = 1;
+    input.value = value;
+    input.oninput = function () { updateShareLabel(); retune(); };
+    return input;
+  }
+  function field(labelText, control) {
+    var label = document.createElement('label');
+    label.textContent = labelText + ' ';
+    label.append(control);
+    return label;
+  }
+  function updateShareLabel() {
+    var share = numberValue('part-plastic-share');
+    document.querySelector('#plastic-share-label').textContent = share + '% plastic (per 1%: \u22120.15% reliability, \u22120.20% price)';
+  }
+  function syncInduction() {
+    var part = null;
+    for (var i = 0; i < catalog.induction.length; i++) {
+      if (catalog.induction[i].id === value('part-induction')) part = catalog.induction[i];
+    }
+    var psi = document.querySelector('#part-induction-psi');
+    if (part && part.boostPsiMax) { psi.disabled = false; psi.max = part.boostPsiMax; psi.value = part.boostPsi; }
+    else { psi.disabled = true; psi.value = 0; }
+  }
+  function buildForm() {
+    var form = document.querySelector('#part-form');
+    for (var i = 0; i < slots.length; i++) {
+      var slot = slots[i];
+      if (slot.key === 'block') {
+        form.append(field('Arrangement', selectControl('block-arrangement', engine.ARRANGEMENTS, 'Engine layout: inline, flat, V, or W.', 'inline')));
+        form.append(field('Displacement', selectControl('block-displacement', engine.DISPLACEMENTS, 'How big each cylinder is, up to 1.0 L. Total displacement is cylinders times this size.', 'standard')));
+        form.append(field('Cylinders', numberControl('block-cylinders', engine.BLOCK_LIMITS.min, engine.BLOCK_LIMITS.max, 1, 4)));
+        continue;
+      }
+      if (slot.key === 'induction') {
+        var label = document.createElement('label');
+        label.textContent = slot.label + ' ';
+        var select = selectControl('part-induction', catalog.induction, slot.hint);
+        var psi = numberControl('part-induction-psi', 0, 1, 1, 0);
+        var boost = document.createElement('span');
+        boost.textContent = 'Boost (psi) ';
+        label.append(select, boost, psi);
+        select.onchange = function () { syncInduction(); simulate(); };
+        form.append(label);
+        continue;
+      }
+      if (slot.key === 'transmission') {
+        var limits = engine.TRANSMISSION_LIMITS;
+        form.append(field('Final drive', numberControl('part-final-drive', limits.minFinalDrive, limits.maxFinalDrive, 0.05, limits.defaultFinalDrive)));
+        continue;
+      }
+      if (slot.key === 'materials') {
+        form.append(field('Metal castings', selectControl('part-metal', engine.METALS, slot.hint, 'aluminum')));
+        form.append(field('Plastic composite', selectControl('part-plastic', engine.PLASTICS, slot.hint)));
+        form.append(field('Plastic share', sliderControl('part-plastic-share', 0, engine.MATERIAL_LIMITS.plasticShareMax, 0)));
+        var shareLabel = document.createElement('span');
+        shareLabel.id = 'plastic-share-label';
+        shareLabel.className = 'share-label';
+        form.append(shareLabel);
+        updateShareLabel();
+        continue;
+      }
+      var partLabel = document.createElement('label');
+      partLabel.textContent = slot.label + ' ';
+      partLabel.append(selectControl('part-' + slot.key, catalog[slot.key], slot.hint, slot.key === 'drivetrain' ? 'rwd' : undefined));
+      form.append(partLabel);
+    }
+    syncInduction();
+  }
+  document.querySelector('#save-form').onsubmit = function (event) {
+    event.preventDefault();
+    var input = event.currentTarget.elements.name;
+    var result;
+    try { result = engine.simulate(spec()); }
+    catch (error) { message.textContent = error.message; return; }
+    var stats = result.stats;
+    var builds = readBuilds();
+    builds.push({
+      id: Date.now(),
+      name: input.value.trim(),
+      spec: spec(),
+      power: stats.power,
+      torque: stats.torque,
+      weight: stats.weight,
+      reliability: stats.reliability,
+      score: stats.score,
+    });
+    writeBuilds(builds);
+    input.value = '';
+    loadBuilds();
+    message.textContent = 'Saved. It is stored in this browser only.';
+  };
+  buildForm();
+  simulate();
+  loadBuilds();
+})();
+
+</script></body></html>

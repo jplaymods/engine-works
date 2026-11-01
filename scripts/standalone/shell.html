@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Engine Works</title><style>
+__STYLE__
+</style></head>
+<body><div id="reliability-gauge" hidden title="Engine reliability">
+  <span id="reliability-value">–</span>
+  <div id="reliability-track"><div id="reliability-fill"></div></div>
+  <span class="gauge-label">Reliability</span>
+</div><main>
+  <span class="eyebrow">BUILD A CAR</span>
+  <h1>Engine Works</h1>
+  <p class="intro">Pick parts for every slot and watch the dyno numbers update. This is the standalone edition: it runs from a single file with no internet and no server, and saved builds are stored in this browser.</p>
+  <section id="builder"><h2>Your build</h2><form id="part-form"></form>
+    <div id="stats" hidden><h2>Dyno sheet</h2><ul id="stat-list"></ul><ul id="warnings"></ul></div>
+  </section>
+  <section id="save"><h2>Save your build</h2><p>Name it and it joins this browser's local leaderboard, ranked by power-to-weight times reliability.</p><form id="save-form"><label>Build name<input name="name" placeholder="Street monster" required maxlength="60"></label><button>Save build</button></form></section>
+  <section id="leaderboard"><h2>Saved builds</h2><ul id="builds"></ul></section>
+  <p id="message" role="status" aria-live="polite"></p>
+  <aside><strong>Standalone edition</strong><p>This file bundles the whole game: the parts catalog, the simulation rules, and the interface. Double-click it any time; nothing is sent anywhere. The hosted Engine Works app adds a shared leaderboard for everyone.</p></aside>
+</main><script>
+__ENGINE_BUNDLE__
+__APP__
+</script></body></html>
