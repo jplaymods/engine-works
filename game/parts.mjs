@@ -42,10 +42,14 @@ export const MATERIAL_LIMITS = { plasticShareMax: 50 };
 
 export const DRIVETRAINS = [
   { id: 'fwd', name: 'FWD (front-wheel drive)', weight: 35, grip: 0.92, economy: 1.0 },
+  { id: 'fwd-lsd', name: 'FWD with limited-slip diff', weight: 38, grip: 0.95, economy: 1.0 },
   { id: 'rwd', name: 'RWD (rear-wheel drive)', weight: 45, grip: 1.0, economy: 1.0 },
+  { id: 'rwd-locked', name: 'RWD with locking diff', weight: 48, grip: 1.03, economy: 1.01 },
   { id: 'awd-front', name: 'AWD, front bias 60/40', weight: 90, grip: 1.04, economy: 1.05 },
   { id: 'awd-5050', name: 'AWD, balanced 50/50', weight: 90, grip: 1.06, economy: 1.05 },
   { id: 'awd-rear', name: 'AWD, rear bias 40/60', weight: 90, grip: 1.05, economy: 1.05 },
+  { id: 'awd-demand', name: 'On-demand AWD (Haldex-style)', weight: 78, grip: 1.03, economy: 1.03 },
+  { id: 'awd-vector', name: 'Torque-vectoring AWD', weight: 105, grip: 1.12, economy: 1.09 },
   { id: 'quattro', name: 'Quattro (permanent, rear-biased AWD)', weight: 95, grip: 1.08, economy: 1.06 },
   { id: 'symmetrical', name: 'Symmetrical AWD (low, light 50/50)', weight: 88, grip: 1.08, economy: 1.05 },
   { id: '4wd', name: '4WD, part-time (off-road)', weight: 120, grip: 1.02, economy: 1.1 },
@@ -63,10 +67,14 @@ export const BOLT_PATTERNS = [
 // Metals are the baseline castings; plastics trade strength for weight and price.
 export const METALS = [
   { id: 'cast-iron', name: 'Gray cast iron', weightFactor: 1.5, costFactor: 0.7 },
+  { id: 'ductile-iron', name: 'Ductile (nodular) iron', weightFactor: 1.45, costFactor: 0.85 },
   { id: 'cgi', name: 'Compacted graphite iron', weightFactor: 1.35, costFactor: 1.0 },
+  { id: 'iron-lined', name: 'Aluminum with iron liners', weightFactor: 1.05, costFactor: 0.9 },
   { id: 'aluminum', name: 'Aluminum alloy', weightFactor: 1.0, costFactor: 1.0 },
   { id: 'alusil', name: 'Alusil (linerless aluminum-silicon)', weightFactor: 0.95, costFactor: 1.5 },
+  { id: 'mmc', name: 'Metal-matrix composite aluminum', weightFactor: 0.75, costFactor: 2.6 },
   { id: 'magnesium', name: 'Magnesium alloy', weightFactor: 0.8, costFactor: 1.8 },
+  { id: 'albemet', name: 'Beryllium-aluminum (AlBeMet)', weightFactor: 0.6, costFactor: 3.8 },
   { id: 'titanium', name: 'Titanium', weightFactor: 0.65, costFactor: 3.2 },
 ];
 
@@ -128,6 +136,10 @@ export const EXHAUSTS = [
   { id: 'turbo-back', name: 'Turbo-back sport exhaust', flow: 1.08, weight: 16, cost: 600 },
   { id: 'race', name: 'Race headers, straight pipe', flow: 1.12, weight: 14, cost: 900 },
   { id: 'open', name: 'Open headers', flow: 1.2, weight: 12, cost: 700 },
+  { id: 'muffler-delete', name: 'Muffler delete pipe', flow: 1.0, weight: 16, cost: 120 },
+  { id: 'side-exit', name: 'Side-exit exhaust', flow: 1.04, weight: 15, cost: 420 },
+  { id: 'chambered-dual', name: 'Chambered dual exhaust', flow: 1.06, weight: 22, cost: 520 },
+  { id: 'titanium-race', name: 'Titanium race exhaust', flow: 1.15, weight: 10, cost: 1800 },
 ];
 
 export const FUELS = [

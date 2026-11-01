@@ -49,9 +49,11 @@ test('visitors can simulate, save, list, and delete shared builds without accoun
     assert.ok(Array.isArray(catalog.slots) && catalog.slots.length >= 5);
     assert.ok(catalog.catalog.drivetrain.some((part) => part.id === 'quattro'));
     assert.ok(catalog.displacements.some((part) => part.litersPerCylinder === 1));
-    assert.ok(catalog.metals.length === 6 && catalog.plastics.length === 6);
+    assert.ok(catalog.metals.length === 10 && catalog.plastics.length === 6);
     assert.ok(catalog.catalog.head.length === 8);
     assert.ok(catalog.catalog.pistons.length === 7);
+    assert.ok(catalog.catalog.exhaust.length === 9);
+    assert.ok(catalog.catalog.drivetrain.length === 12);
     const dyno = await (await worker.fetch(request('/simulate', 'POST', { spec: spec() }), env)).json();
     assert.equal(typeof dyno.stats.power, 'number');
     assert.ok(dyno.stats.reliability > 0 && dyno.stats.reliability <= 100);
