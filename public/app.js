@@ -105,7 +105,7 @@ async function loadCatalog() {
   const form=document.querySelector('#part-form');
   for(const slot of slots) {
     if(slot.key==='block') {
-      form.append(field('Arrangement',selectControl('block-arrangement',arrangements,'Engine layout: inline, flat, V, or W.','inline')));
+      form.append(field('Arrangement',selectControl('block-arrangement',arrangements,'Engine layout: inline, VR, flat, V, W, X, or radial.','inline')));
       form.append(field('Displacement',selectControl('block-displacement',displacements,'How big each cylinder is, up to 1.0 L. Total displacement is cylinders times this size.','standard')));
       form.append(field('Cylinders',numberControl('block-cylinders',limits.min,limits.max,1,4)));
       continue;

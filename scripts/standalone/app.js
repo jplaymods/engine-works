@@ -189,7 +189,7 @@
     for (var i = 0; i < slots.length; i++) {
       var slot = slots[i];
       if (slot.key === 'block') {
-        form.append(field('Arrangement', selectControl('block-arrangement', engine.ARRANGEMENTS, 'Engine layout: inline, flat, V, or W.', 'inline')));
+        form.append(field('Arrangement', selectControl('block-arrangement', engine.ARRANGEMENTS, 'Engine layout: inline, VR, flat, V, W, X, or radial.', 'inline')));
         form.append(field('Displacement', selectControl('block-displacement', engine.DISPLACEMENTS, 'How big each cylinder is, up to 1.0 L. Total displacement is cylinders times this size.', 'standard')));
         form.append(field('Cylinders', numberControl('block-cylinders', engine.BLOCK_LIMITS.min, engine.BLOCK_LIMITS.max, 1, 4)));
         continue;

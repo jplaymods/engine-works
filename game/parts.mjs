@@ -17,9 +17,12 @@ export const SLOTS = [
 
 export const ARRANGEMENTS = [
   { id: 'inline', name: 'Inline', weightPerCylinder: 22, costPerCylinder: 230, strength: 0.95, cooling: 1.0, redline: 1.1 },
+  { id: 'vr', name: 'VR (narrow-angle V)', weightPerCylinder: 23, costPerCylinder: 280, strength: 1.05, cooling: 0.95, redline: 1.02 },
   { id: 'flat', name: 'Flat (boxer)', weightPerCylinder: 28, costPerCylinder: 330, strength: 1.0, cooling: 1.1, redline: 1.05 },
   { id: 'v', name: 'V', weightPerCylinder: 24, costPerCylinder: 300, strength: 1.15, cooling: 0.9, redline: 0.95 },
   { id: 'w', name: 'W (quad bank)', weightPerCylinder: 26, costPerCylinder: 380, strength: 1.2, cooling: 0.85, redline: 0.9 },
+  { id: 'x', name: 'X (dual-V)', weightPerCylinder: 27, costPerCylinder: 430, strength: 1.25, cooling: 0.8, redline: 0.85 },
+  { id: 'radial', name: 'Radial (air-cooled)', weightPerCylinder: 30, costPerCylinder: 360, strength: 1.1, cooling: 1.25, redline: 0.8 },
 ];
 
 export const DISPLACEMENTS = [
@@ -74,6 +77,7 @@ export const PLASTICS = [
 
 export const PISTONS = [
   { id: 'cast-std', name: 'Cast standard', compression: 9.5, maxRpm: 6500, weight: 0.5, cost: 120, perCylinder: true },
+  { id: 'cast-lo', name: 'Cast low compression (budget boost)', compression: 8.0, maxRpm: 6300, weight: 0.45, cost: 160, perCylinder: true },
   { id: 'cast-hi', name: 'Cast high compression', compression: 11.0, maxRpm: 6500, weight: 0.5, cost: 200, perCylinder: true },
   { id: 'forged-hi', name: 'Forged high compression', compression: 12.5, maxRpm: 8200, weight: 0.55, cost: 420, perCylinder: true },
   { id: 'forged-lo', name: 'Forged low compression (boost spec)', compression: 8.5, maxRpm: 8600, weight: 0.6, cost: 520, perCylinder: true },
@@ -82,6 +86,7 @@ export const PISTONS = [
 
 export const CAMSHAFTS = [
   { id: 'stock', name: 'Stock cam', flow: 1.0, peak: 0.78, drivability: 1.0, weight: 6, cost: 150 },
+  { id: 'mild', name: 'Mild economy cam', flow: 0.95, peak: 0.72, drivability: 1.0, weight: 5, cost: 90 },
   { id: 'street', name: 'Street performance cam', flow: 1.08, peak: 0.86, drivability: 0.97, weight: 6, cost: 320 },
   { id: 'hot', name: 'Hot street cam', flow: 1.15, peak: 0.95, drivability: 0.85, weight: 6, cost: 480 },
   { id: 'race', name: 'Race cam', flow: 1.25, peak: 1.0, drivability: 0.6, weight: 6, cost: 800 },
@@ -91,6 +96,7 @@ export const CAMSHAFTS = [
 export const HEADS = [
   { id: 'stock-8v', name: 'Stock 8-valve', flow: 0.85, weight: 28, cost: 400 },
   { id: 'stock-16v', name: 'Stock 16-valve', flow: 1.0, weight: 34, cost: 700 },
+  { id: 'dohc-16v', name: 'DOHC 16-valve', flow: 1.1, weight: 36, cost: 1000 },
   { id: 'ported', name: 'Ported and polished', flow: 1.18, weight: 34, cost: 1400 },
   { id: 'race-dohc', name: 'Race DOHC big valves', flow: 1.4, weight: 40, cost: 2600 },
 ];
@@ -100,6 +106,7 @@ export const INDUCTIONS = [
   { id: 'turbo-small', name: 'Small turbo', boostPsi: 12, boostPsiMax: 15, flow: 1.02, efficiency: 0.72, weight: 22, cost: 1600 },
   { id: 'turbo-twin-scroll', name: 'Twin-scroll turbo', boostPsi: 16, boostPsiMax: 20, flow: 1.05, efficiency: 0.8, weight: 26, cost: 2300 },
   { id: 'turbo-big', name: 'Big turbo', boostPsi: 20, boostPsiMax: 26, flow: 1.0, efficiency: 0.78, weight: 30, cost: 2900 },
+  { id: 'turbo-vgt', name: 'Variable-geometry turbo', boostPsi: 18, boostPsiMax: 23, flow: 1.04, efficiency: 0.86, weight: 28, cost: 3400 },
   { id: 'turbo-sequential', name: 'Sequential twin turbos', boostPsi: 23, boostPsiMax: 29, flow: 1.08, efficiency: 0.82, weight: 38, cost: 3800 },
   { id: 'supercharger-roots', name: 'Roots blower', boostPsi: 9, boostPsiMax: 12, flow: 1.04, efficiency: 0.75, weight: 28, cost: 1400 },
   { id: 'supercharger', name: 'Supercharger', boostPsi: 13, boostPsiMax: 17, flow: 1.0, efficiency: 0.85, weight: 26, cost: 2200 },
@@ -110,6 +117,7 @@ export const INDUCTIONS = [
 export const EXHAUSTS = [
   { id: 'stock', name: 'Stock muffler', flow: 0.92, weight: 20, cost: 180 },
   { id: 'sport', name: 'Sport cat-back', flow: 1.02, weight: 18, cost: 450 },
+  { id: 'turbo-back', name: 'Turbo-back sport exhaust', flow: 1.08, weight: 16, cost: 600 },
   { id: 'race', name: 'Race headers, straight pipe', flow: 1.12, weight: 14, cost: 900 },
   { id: 'open', name: 'Open headers', flow: 1.2, weight: 12, cost: 700 },
 ];
@@ -119,6 +127,7 @@ export const FUELS = [
   { id: 'premium', name: 'Pump premium (93)', octane: 93, consumption: 1.0, cooling: 1.0, weight: 0, cost: 0 },
   { id: 'race', name: 'Race fuel (100)', octane: 100, consumption: 1.0, cooling: 1.05, weight: 0, cost: 0 },
   { id: 'e85', name: 'E85', octane: 105, consumption: 1.32, cooling: 1.25, weight: 0, cost: 0 },
+  { id: 'e100', name: 'E100', octane: 108, consumption: 1.5, cooling: 1.3, weight: 0, cost: 0 },
   { id: 'methanol', name: 'Methanol (M1)', octane: 110, consumption: 1.9, cooling: 1.45, weight: 0, cost: 0 },
 ];
 
