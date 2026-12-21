@@ -1,6 +1,6 @@
 # Build Engines
-Choose different options, build an engine, and compare your stats with friends online.
+Choose different options, build an engine, and drive around!
 
 # Want to Play?
-Join the game with the link below.
-https://p-3ed1b98b-4739-4ec8-bd2e-3b2170b13280.eloc-cyber.com/
+Go to the Releases tab, unzip the .ZIP, and run the HTML File!!
+
